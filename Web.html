@@ -4,82 +4,258 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laip-tsich Navigate</title>
+    <meta
+        name="description"
+        content="A vibrant guide for new Leipzig students with maps, first-week tasks, neighborhood tips, and local shortcuts."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+        rel="stylesheet"
+    >
     <link rel="stylesheet" href="Web.css">
     <link
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-        crossorigin="">
-
+        crossorigin=""
+    >
 </head>
 <body>
-    <!-- Navigation bar (T)-->
-    <nav class="nav">
-        <a class="nav__logo" href="#">Laip-tsich</a>
-        <ul class="nav__links">
-            <li><a href="#map">Map</a></li>
-            <li><a href="#checklist">Checklist</a></li>
-            <li><a href="#hotspot">Hotspot</a></li>
-            <li><a href="#about">About</a></li>
-        </ul>
-        <a class="nav__cta" href="#signup">Get Updates</a>
-    </nav>
+    <div class="page-shell">
+        <nav class="nav">
+            <a class="nav__logo" href="#top">Laip-tsich</a>
+            <ul class="nav__links">
+                <li><a href="#map">Map</a></li>
+                <li><a href="#checklist">Checklist</a></li>
+                <li><a href="#hotspot">Spotlight</a></li>
+                <li><a href="#guides">Guides</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <a class="nav__cta" href="#signup">Get Updates</a>
+        </nav>
 
-    <!-- Header and subtitle (T)-->
-    <h1 class="title">Laip-tsich Navigate</h1>
-    <h2 class="subtitle">Explore. Connect. Belong.</h2>
-
-
-    <!-- Map -->
-    <section id="map" class="map">
-        <div class="map__layout">
-            <aside class="map__sidebar" aria-label="Hotspot list">
-                <div class="map__sidebar-header">
-                    <h3>Hotspots</h3>
-                    <p>Tap a place to zoom in.</p>
+        <main id="top">
+            <section class="hero">
+                <div class="hero__content">
+                    <p class="hero__eyebrow">Leipzig guide for new students</p>
+                    <h1 class="title">Land in Leipzig with a plan, not panic.</h1>
+                    <p class="hero__lede">
+                        Laip-tsich Navigate brings together the first places to know, the paperwork to finish,
+                        and the neighborhoods worth exploring when you want the city to feel smaller.
+                    </p>
+                    <div class="hero__actions">
+                        <a class="button button--primary" href="#map">Open the city map</a>
+                        <a class="button button--secondary" href="#checklist">Start your first-week checklist</a>
+                    </div>
+                    <dl class="hero__stats" aria-label="Site highlights">
+                        <div class="hero__stat">
+                            <dt>18</dt>
+                            <dd>student-friendly hotspots</dd>
+                        </div>
+                        <div class="hero__stat">
+                            <dt>7</dt>
+                            <dd>first-week essentials</dd>
+                        </div>
+                        <div class="hero__stat">
+                            <dt>4</dt>
+                            <dd>quick-start city guides</dd>
+                        </div>
+                    </dl>
                 </div>
-                <!-- Filters drive both marker visibility and list display. -->
-                <div class="map__filters" role="group" aria-label="Hotspot filters">
-                    <button class="map__filter is-active" data-filter="all" type="button">All</button>
-                    <button class="map__filter" data-filter="food" type="button">Food</button>
-                    <button class="map__filter" data-filter="shop" type="button">Shops</button>
-                    <button class="map__filter" data-filter="park" type="button">Parks</button>
-                    <button class="map__filter" data-filter="culture" type="button">Culture</button>
-                    <button class="map__filter" data-filter="district" type="button">Districts</button>
+
+                <aside class="hero__card">
+                    <p class="hero__card-kicker">This week in focus</p>
+                    <h2>Build your Leipzig starter route.</h2>
+                    <p>
+                        Begin at Hauptbahnhof, register with the city, pick up your SIM, then end the day with a
+                        walk through KarLi or Clara-Zetkin-Park.
+                    </p>
+                    <div class="hero__mini-grid">
+                        <article>
+                            <span>Morning</span>
+                            <strong>Registration + banking</strong>
+                        </article>
+                        <article>
+                            <span>Afternoon</span>
+                            <strong>Campus errands</strong>
+                        </article>
+                        <article>
+                            <span>Evening</span>
+                            <strong>Food, friends, and a city reset</strong>
+                        </article>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="section section--intro" id="guides">
+                <div class="section__heading">
+                    <p class="section__eyebrow">Quick orientation</p>
+                    <h2>Everything a new arrival usually scrambles to find.</h2>
                 </div>
-                <!-- Populated by Web.js with hotspot entries. -->
-                <ul class="map__list" id="hotspot-list"></ul>
-            </aside>
-            <div id="map-canvas" class="map__frame" aria-label="Map of Leipzig"></div>
-        </div>
-    </section>
+                <div class="guide-grid">
+                    <article class="guide-card">
+                        <h3>City setup</h3>
+                        <p>Handle Anmeldung, residence paperwork, insurance, and transit without guessing the order.</p>
+                    </article>
+                    <article class="guide-card">
+                        <h3>Student everyday life</h3>
+                        <p>Find practical places for groceries, study breaks, low-stress cafés, and after-class meetups.</p>
+                    </article>
+                    <article class="guide-card">
+                        <h3>Neighborhood feel</h3>
+                        <p>Understand the mood of Plagwitz, Connewitz, the center, and the green spaces in between.</p>
+                    </article>
+                    <article class="guide-card">
+                        <h3>Confidence boost</h3>
+                        <p>Use one map, one checklist, and one spotlight feed to keep your first week moving.</p>
+                    </article>
+                </div>
+            </section>
 
-    <!-- checklist (M)-->
-    <section id="checklist" class="checklist">
-        <h3 class="checklist__title">Arrival Checklist</h3>
-        <ul class="checklist__list">
-            <li><label><input type="checkbox"> Residence permit</label></li>
-            <li><label><input type="checkbox"> City registration</label></li>
-            <li><label><input type="checkbox"> SIM card</label></li>
-            <li><label><input type="checkbox"> Health insurance</label></li>
-        </ul>
-    </section>
+            <section id="map" class="section">
+                <div class="section__heading">
+                    <p class="section__eyebrow">Interactive city map</p>
+                    <h2>Zoom into the places that make Leipzig easier to navigate.</h2>
+                </div>
+                <div class="map">
+                    <div class="map__layout">
+                        <aside class="map__sidebar" aria-label="Hotspot list">
+                            <div class="map__sidebar-header">
+                                <h3>Hotspots</h3>
+                                <p>Filter by mood, click a place, and the map will take you there.</p>
+                            </div>
+                            <label class="map__search-label" for="hotspot-search">Search places</label>
+                            <input
+                                id="hotspot-search"
+                                class="map__search"
+                                type="search"
+                                placeholder="Try KarLi, park, station..."
+                                autocomplete="off"
+                            >
+                            <div class="map__filters" role="group" aria-label="Hotspot filters">
+                                <button class="map__filter is-active" data-filter="all" type="button">All</button>
+                                <button class="map__filter" data-filter="food" type="button">Food</button>
+                                <button class="map__filter" data-filter="shop" type="button">Shops</button>
+                                <button class="map__filter" data-filter="park" type="button">Parks</button>
+                                <button class="map__filter" data-filter="culture" type="button">Culture</button>
+                                <button class="map__filter" data-filter="district" type="button">Districts</button>
+                            </div>
+                            <ul class="map__list" id="hotspot-list"></ul>
+                        </aside>
+                        <div id="map-canvas" class="map__frame" aria-label="Map of Leipzig"></div>
+                    </div>
+                </div>
+            </section>
 
+            <section id="checklist" class="section">
+                <div class="section__heading">
+                    <p class="section__eyebrow">First-week checklist</p>
+                    <h2>Track the essentials and see your setup progress.</h2>
+                </div>
+                <div class="checklist">
+                    <div class="checklist__summary">
+                        <div>
+                            <p class="checklist__label">Progress</p>
+                            <strong id="checklist-progress-text">0 of 7 done</strong>
+                        </div>
+                        <div class="checklist__meter" aria-hidden="true">
+                            <span id="checklist-progress-bar"></span>
+                        </div>
+                    </div>
+                    <ul class="checklist__list">
+                        <li><label><input type="checkbox" data-task="registration"> City registration completed</label></li>
+                        <li><label><input type="checkbox" data-task="permit"> Residence permit documents prepared</label></li>
+                        <li><label><input type="checkbox" data-task="insurance"> Health insurance confirmed</label></li>
+                        <li><label><input type="checkbox" data-task="bank"> Student bank account opened</label></li>
+                        <li><label><input type="checkbox" data-task="sim"> SIM card or mobile plan activated</label></li>
+                        <li><label><input type="checkbox" data-task="transit"> Transit ticket or bike setup sorted</label></li>
+                        <li><label><input type="checkbox" data-task="community"> First social or campus event attended</label></li>
+                    </ul>
+                </div>
+            </section>
 
-    <!-- hotspot of the day (M) -->
+            <section id="hotspot" class="section">
+                <div class="section__heading">
+                    <p class="section__eyebrow">Spotlight</p>
+                    <h2>A rotating recommendation when you want one easy next move.</h2>
+                </div>
+                <article class="spotlight-card">
+                    <div class="spotlight-card__content">
+                        <p class="spotlight-card__kicker" id="spotlight-type">District pick</p>
+                        <h3 id="spotlight-name">Plagwitz District</h3>
+                        <p id="spotlight-detail">
+                            Start with canals, converted industrial spaces, and an easy rhythm of cafés, galleries,
+                            and student-friendly corners.
+                        </p>
+                        <button class="button button--primary" id="spotlight-button" type="button">Show on map</button>
+                    </div>
+                    <div class="spotlight-card__meta">
+                        <span id="spotlight-note">Best for a low-pressure first weekend.</span>
+                    </div>
+                </article>
+            </section>
 
+            <section class="section">
+                <div class="section__heading">
+                    <p class="section__eyebrow">Useful rhythms</p>
+                    <h2>Three routes through the city, depending on what you need today.</h2>
+                </div>
+                <div class="route-grid">
+                    <article class="route-card">
+                        <span>Need to be efficient</span>
+                        <h3>Paperwork run</h3>
+                        <p>Hauptbahnhof, Markt, and central services first. Save the scenic detour for later.</p>
+                    </article>
+                    <article class="route-card">
+                        <span>Need to reset</span>
+                        <h3>Green afternoon</h3>
+                        <p>Clara-Zetkin-Park, Sachsen Bridge, and Palmengarten for air, quiet, and a longer walk.</p>
+                    </article>
+                    <article class="route-card">
+                        <span>Need people</span>
+                        <h3>Social evening</h3>
+                        <p>KarLi, cafés, and nearby districts where student life feels visible and approachable.</p>
+                    </article>
+                </div>
+            </section>
 
-    
+            <section id="signup" class="section section--signup">
+                <div class="signup">
+                    <div>
+                        <p class="section__eyebrow">Stay in the loop</p>
+                        <h2>Get a lightweight digest of Leipzig updates and student tips.</h2>
+                    </div>
+                    <form class="signup__form" id="signup-form">
+                        <label class="sr-only" for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="name@example.com" required>
+                        <button class="button button--primary" type="submit">Join updates</button>
+                    </form>
+                    <p class="signup__message" id="signup-message" aria-live="polite"></p>
+                </div>
+            </section>
+        </main>
 
-    <!-- About -->
-
-
+        <footer id="about" class="footer">
+            <div>
+                <p class="footer__brand">Laip-tsich Navigate</p>
+                <p>A warmer first week for students arriving in Leipzig.</p>
+            </div>
+            <div class="footer__links">
+                <a href="#map">Map</a>
+                <a href="#checklist">Checklist</a>
+                <a href="#hotspot">Spotlight</a>
+                <a href="#signup">Updates</a>
+            </div>
+        </footer>
+    </div>
 
     <script
         src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-        crossorigin="">
-    </script>
+        crossorigin=""
+    ></script>
     <script src="Web.js" defer></script>
 </body>
 </html>
